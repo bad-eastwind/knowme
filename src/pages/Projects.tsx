@@ -20,8 +20,8 @@ export default function Projects() {
         <Display as="h1" top="Selected" bottom="Builds" />
         <Reveal delay={0.15}>
           <p className="lead">
-            {projects.length} systems across clinical-imaging research at GentracLabs, production AI at TCS Innovation Labs and
-            chest X-ray research at Jio Institute.
+            {projects.length} systems across the clinical colour platform and models at GentracLabs, production AI at TCS Innovation
+            Labs and chest X-ray research at Jio Institute.
           </p>
         </Reveal>
       </section>

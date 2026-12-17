@@ -17,6 +17,8 @@ export type CoverKind =
   | 'wall'
   | 'booklet'
   | 'clauses'
+  | 'trace'
+  | 'profile'
 
 /**
  * Optional deeper write-up shown under the body on the detail page. Only for projects with
@@ -47,68 +49,136 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: 'normaengine',
-    title: 'NormaEngine',
-    kicker: 'Device-independent colour',
+    slug: 'normatrace',
+    title: 'NormaTrace',
+    kicker: 'Factory QC and lot release',
     track: 'gentraclabs',
-    featured: true,
-    badge: 'Physics, not AI',
-    summary: 'Clinical colour rectification with no neural network anywhere, only optics and linear algebra.',
+    badge: 'Web · Android · AWS',
+    summary: 'Takes every printed lot of NormaCards from the vendor to a signed, QA-released colour truth that field apps can verify.',
     body: [
-      "A colour-rectification engine for non-invasive clinical AI. It turns the camera-native RGB of an eye photograph into CIE XYZ/Lab, so anemia and jaundice models read true tissue colour rather than each phone's own interpretation of it.",
-      'Exposure-invariant root-polynomial CCMs are fitted per device from spectrophotometer-calibrated sessions and pooled in a per-sensor profile registry. A phone with no exact profile is matched by sensor fingerprint, and the result is labelled lower-trust.',
+      'The quality and release system for NormaCard. A printed lot comes back from the vendor, is sampled and checked card by card, has its colour truth measured independently, and is released by QA with an e-signature. The result is published as a signed truth bundle with a status list and retired serials, so any field app can check a card offline.',
+      'One modular-monolith FastAPI service on PostgreSQL 16 runs the API, a Postgres job queue (SKIP LOCKED) and a scheduler from a single image. Row-level security is forced per organisation and user, every write lands in an insert-only, hash-chained audit log, and migrations are plain numbered SQL, linted before they run.',
     ],
     sections: [
       {
-        title: 'Three ways in',
+        title: 'Three surfaces',
         points: [
           {
-            label: 'RAW flash/no-flash pair',
-            text: 'The reference path. Exposure-normalised subtraction of the ambient frame, strictly in linear space, leaves the flash as the only light: a known illuminant. The device CCM then maps the capture to absolute Lab.',
+            label: 'Trace Desk',
+            text: 'The web app for lots, vendors, instruments, review and release: React 19 and TypeScript on a client generated from the OpenAPI contract.',
           },
           {
-            label: 'Ambient RAW + NormaCard',
-            text: 'No flash, so a reference card beside the eye measures the light instead. Its patches fit three von Kries gains on top of the device CCM, or a full 3×3 when the phone has no profile.',
+            label: 'Trace Bench',
+            text: 'The native Android QC phone: Kotlin and Jetpack Compose, with native camera capture and QR scanning. Photos queue on the device and retry until the server has every one.',
           },
           {
-            label: 'JPEG + NormaCard',
-            text: "The degraded fallback for phones without RAW. The card's neutral ramp recovers the phone's global tone curve and inverts it before the same card correction runs. Clipped, non-monotonic or locally tone-mapped images are refused.",
+            label: 'Trace Truth',
+            text: 'No interface at all: signed files and a machine verification API for partner apps, authorised with KMS-signed ES256 tokens.',
           },
         ],
       },
       {
-        title: 'Refuse, never guess',
+        title: 'Trust by construction',
         body: [
-          'The order of trust is fixed: control the light, else measure it, never estimate it. Every capture is gated on the ambient-to-flash ratio, the corneal catchlight against the white point, scleral chroma (skipped for jaundice, where a yellow sclera is the signal) and clipping judged on the source frames. A NaN fails closed.',
-          'A refusal is a structured result with its reasons, not an exception: every sample comes back ok, provisional, relative or refused. An override can relax tolerances, but never accept an unverified card, an expired print batch or an empty region. Calibration is gated the same way, so a blurred chart, bad geometry, clipped patches or high residuals stop a profile from ever being written.',
+          "Each card's serial is authenticated with an HMAC whose key never leaves AWS KMS. Truth is signed with ECDSA P-256 over RFC 8785 canonical JSON and pinned by golden test vectors. Sampling follows ISO 2859-1, a tester can never review their own work, and training records are walled off from real ones.",
+          'On the phone, the session lives under an AES-256-GCM Keystore key that only a strong biometric can release, never the device PIN, and that dies when enrolled biometrics change. Release builds talk to one pinned server, Recents screenshots are blocked, and the server refuses outdated app versions.',
+        ],
+      },
+      {
+        title: 'Infrastructure as code',
+        body: [
+          'The whole AWS estate is Terraform: an arm64 EC2 host with no SSH (SSM only) behind CloudFront and WAF, RDS, S3 Object Lock for lot records, KMS, Lambda, Cognito, Secrets Manager and CloudWatch, with MFA on every role switch through IAM Identity Center. Containers cannot reach instance metadata, and production and training run on separate short-lived credentials.',
+        ],
+      },
+    ],
+    result: '7,000+ automated tests across server, web and Android, including an end-to-end run from an empty database to a released lot.',
+    stack: ['FastAPI', 'PostgreSQL 16 · RLS', 'React 19 · TypeScript', 'Kotlin · Compose', 'Camera2', 'AWS KMS', 'ECDSA P-256', 'Terraform', 'CloudFront + WAF', 'Playwright'],
+    cover: 'trace',
+    year: '2026',
+  },
+  {
+    slug: 'normaengine',
+    title: 'NormaEngine',
+    kicker: 'Per-phone camera profiling',
+    track: 'gentraclabs',
+    badge: 'Web · Android · iOS',
+    summary: "Profiles each phone's camera and serves its colour profile, signed, to the apps that capture clinical photos.",
+    body: [
+      "A profiling service for the phones that take clinical photographs. Each phone is calibrated against a measured reference, and the server builds that device's own colour profile with NormaCore, so every capture app starts from the same ground truth.",
+      'Every profile carries its full provenance, from engine version and libraries to hashes of the original captures, and is renewed when the phone changes. Field apps fetch profiles as signed JWS (ES256) documents, and NormaTrace uses them to profile its own QC phones.',
+    ],
+    sections: [
+      {
+        title: 'Three clients',
+        points: [
+          { label: 'Web', text: 'React and Vite, for operators and calibration review.' },
+          { label: 'Android', text: 'Kotlin and Jetpack Compose with native Camera2 capture.' },
+          { label: 'iOS', text: 'Swift 6 and SwiftUI with native AVFoundation capture.' },
+        ],
+      },
+      {
+        title: 'Server and cloud',
+        body: [
+          'FastAPI with SQLAlchemy 2 and Alembic on PostgreSQL 16, argon2id passwords with TOTP or Cognito sign-in, and a hash-chained audit log. Terraform runs it on ECS Fargate behind CloudFront and WAF, with IAM-authenticated RDS, KMS-encrypted S3 and P-256 signing in KMS, built and tested by GitHub Actions.',
+        ],
+      },
+    ],
+    stack: ['FastAPI', 'PostgreSQL 16', 'React · Vite', 'Kotlin · Camera2', 'Swift 6 · AVFoundation', 'JWS ES256', 'ECS Fargate', 'Terraform', 'GitHub Actions', 'NormaCore'],
+    cover: 'profile',
+    year: '2026',
+  },
+  {
+    slug: 'normacore',
+    title: 'NormaCore',
+    kicker: 'Device-independent colour',
+    track: 'gentraclabs',
+    badge: 'Physics, not AI',
+    summary: 'Clinical colour rectification with no neural network anywhere, only optics and linear algebra.',
+    body: [
+      "The reference colour engine behind every GentracLabs product, built for non-invasive clinical AI. It turns an eye photograph from any phone into standard, device-independent colour, so anemia and jaundice models read true tissue colour rather than each phone's own interpretation of it.",
+      'Each phone gets its own calibrated profile, and a phone without one still gets a result, clearly marked as lower-trust. Every reading comes back with a trust level, and one that cannot be trusted is refused rather than guessed.',
+    ],
+    sections: [
+      {
+        title: 'What it delivers',
+        points: [
+          {
+            label: 'Device-independent colour',
+            text: 'The same tissue reads as the same colour on any supported phone, in any room, with the error measured rather than assumed.',
+          },
+          {
+            label: 'Built-in quality control',
+            text: 'Every capture is checked before it is used, and the result says how far it can be trusted.',
+          },
+          {
+            label: 'Signed results',
+            text: 'Reports and colour truth are signed as JWS over RFC 8785 canonical JSON, so any downstream app can verify them offline.',
+          },
         ],
       },
       {
         title: 'NormaCard v8',
         body: [
-          "A small printed reference card designed at GentracLabs. Ten of its twelve patches sit on the colours the models care about (conjunctival pallor, scleral icterus, nail-bed tones), beside a six-step neutral ramp that is the card's only white point.",
-          'The engine finds the card on its own: ArUco fiducials give its pose, a printed QR confirms the revision, and every patch is read by position. A mirrored, bent, duplicated, under-resolved or unverifiable card is refused outright. Truth is measured per print batch with a spectrophotometer and carries an expiry, so an aged card cannot pass for a fresh one.',
+          'A small printed reference card designed at GentracLabs and tuned to the colours the clinical models care about. The engine finds and reads it on its own, and refuses any card it cannot verify. Every print batch carries its own measured colour truth and an expiry, so an aged card cannot pass for a fresh one.',
         ],
       },
       {
-        title: 'Next',
+        title: 'Authenticating the card',
         body: [
-          'The Python implementation is the reference and the test oracle. Next come an Android Camera2 RAW capture app, real flash/no-flash pairs and an illuminant-robustness study, then freezing the method for an on-device Rust port.',
+          'Before trusting a card\'s colours, the engine proves it is genuine: authenticated single-use serials, a lot registry with expiry, print-quality checks and an independent colour cross-check.',
+          'It ships as a pinned, hash-manifested library inside NormaTrace and NormaEngine, never edited in place. Its first product was a card authenticator web app running on AWS since November 2026, which NormaTrace now replaces.',
         ],
       },
     ],
     result:
-      'Real-world cross-device error: mean ΔE2000 14.2 → 5.9 across 600 measurements (6 phones × 5 lighting conditions); ΔE2000 < 2 on the controlled path.',
+      'Real-world cross-device error: mean ΔE2000 14.2 → 5.9 across 600 measurements (6 phones × 5 lighting conditions); ΔE2000 < 2 under controlled capture.',
     stack: [
-      'RAW / DNG',
+      'Python',
       'CIE Lab · ΔE2000',
-      'Root-Poly CCM',
-      'Bradford CAT',
-      'von Kries',
-      'Tone-curve inversion',
-      'ArUco + QR',
+      'Colour calibration',
       'NumPy / SciPy',
       'OpenCV',
+      'JWS · RFC 8785',
       'NormaCard v8',
     ],
     cover: 'chart',
@@ -266,7 +336,7 @@ export const projects: Project[] = [
     title: 'Edge NER Pipeline',
     kicker: 'Patent-track NLP',
     track: 'tcs',
-    badge: 'Patent pending',
+    badge: '180 → 10 ms',
     summary: 'SpaCy NER on 120K+ logistics documents, quantised for x86 edge: 180ms → 10ms.',
     body: [
       'SpaCy NER trained on 120K+ logistics documents, reaching 89% F1 across 8 entity types.',
@@ -281,7 +351,7 @@ export const projects: Project[] = [
     title: 'Facial Segmentation',
     kicker: 'Patent-track CV',
     track: 'tcs',
-    badge: 'Patent pending',
+    badge: '91% mIoU',
     summary: 'Lightweight encoder-decoder with boundary-aware loss, 91% mIoU across domains.',
     body: [
       'A lightweight encoder-decoder with a custom boundary-aware loss function.',
@@ -311,7 +381,7 @@ export const projects: Project[] = [
     summary: 'Weakly supervised multi-disease localisation across 13 thoracic pathologies.',
     body: [
       'A Confidence-Aware Probabilistic Class Activation Map localises 13 thoracic diseases in chest X-rays without bounding-box annotations.',
-      'Built at Jio Institute. The early framework appeared at IEEE IRI 2023 and the full method in Elsevier Biomedical Signal Processing & Control, 2024.',
+      'Built at Jio Institute. The early framework appeared at IEEE IRI 2023 and the full method in Elsevier Applied Soft Computing, 2024.',
     ],
     result: '94% IoBB and 90% Dice on NIH + CheXpert.',
     stack: ['PyTorch', 'CAM', 'Saliency Maps'],

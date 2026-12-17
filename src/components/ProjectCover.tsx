@@ -290,5 +290,49 @@ function art(kind: CoverKind, id: string) {
         </>
       )
     }
+    case 'trace': {
+      // a printed lot passes the QC gate card by card, then joins the signed chain
+      const cols = [16, 30, 44, 62, 76]
+      const rows = [26, 40, 54]
+      return (
+        <>
+          <rect width="100" height="100" fill={D} />
+          {rows.map((y) =>
+            cols.map((x, i) => (
+              <rect key={`${x}-${y}`} x={x} y={y} width="10" height="7" rx="1.2" fill={i < 3 ? P : L} fillOpacity={i < 3 ? 0.3 + i * 0.15 : 0.85} />
+            )),
+          )}
+          <line x1="57" y1="18" x2="57" y2="66" stroke={O} strokeWidth="1.4" strokeDasharray="2.5 2" />
+          <path d="M53 18h8M53 66h8" stroke={O} strokeWidth="1.4" strokeLinecap="round" />
+          {[18, 34, 50, 66].map((x, i) => (
+            <g key={x}>
+              <rect x={x} y="76" width="12" height="7" rx="3.5" fill="none" stroke={P} strokeOpacity={0.35 + i * 0.15} strokeWidth="1.3" />
+              {i < 3 ? <line x1={x + 12} y1="79.5" x2={x + 16} y2="79.5" stroke={P} strokeOpacity="0.5" strokeWidth="1.3" /> : null}
+            </g>
+          ))}
+          <circle cx="86" cy="79.5" r="4" fill={L} />
+        </>
+      )
+    }
+    case 'profile': {
+      // a measured chart is read through one phone's lens into its own matrix
+      return (
+        <>
+          <rect width="100" height="100" fill={P} />
+          {Array.from({ length: 12 }).map((_, i) => (
+            <rect key={i} x={10 + (i % 3) * 8} y={24 + Math.floor(i / 3) * 13} width="6.5" height="10" rx="1.2" fill={i % 4 === 0 ? O : I} fillOpacity={0.15 + (i % 5) * 0.12} />
+          ))}
+          {[17, 12, 7].map((r, i) => (
+            <circle key={r} cx="54" cy="50" r={r} fill={i === 2 ? I : 'none'} stroke={I} strokeOpacity={0.35 + i * 0.25} strokeWidth="1.3" />
+          ))}
+          <circle cx="51.5" cy="47.5" r="2" fill={P} />
+          <path d="M36 50h-2M74 50h-2" stroke={O} strokeWidth="1.2" strokeDasharray="1.5 1.5" />
+          <path d="M78 34h-2v32h2M94 34h2v32h-2" fill="none" stroke={I} strokeWidth="1.3" />
+          {[0, 1, 2].map((r) =>
+            [0, 1, 2].map((c) => <circle key={`${r}${c}`} cx={82 + c * 6} cy={40 + r * 10} r="1.8" fill={r === c ? O : I} fillOpacity={r === c ? 1 : 0.45} />),
+          )}
+        </>
+      )
+    }
   }
 }

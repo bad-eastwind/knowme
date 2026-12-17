@@ -12,8 +12,16 @@ export const profile = {
   portrait: '/portrait.jpg',
   /** Full-height crop for the phone cover on Home; only phones download it. */
   portraitTall: '/portrait-tall.jpg',
-  headlineTop: 'AI Research',
-  headlineBottom: 'Architect',
+  headlineTop: 'AI Research &',
+  headlineBottom: 'Product Lead',
+  /** Shown as the badge above the Home headline and under the name on the profile card. */
+  founder: {
+    role: 'Co-founder',
+    org: 'GentracLabs',
+    since: 'Jun 2026',
+    pitch: 'Turning an ordinary phone camera into a clinical colour instrument, from the reference card to the apps in the field.',
+    to: '/projects?track=gentraclabs',
+  },
   tagline: 'Building explainable AI for clinical imaging and production LLM systems.',
   intro:
     'Applied researcher and engineer translating novel architectures from papers into systems that actually ship. I work on medical image analysis, physics-guided vision and production LLM systems, and I care about AI that is explainable, efficient and useful, not just benchmark-optimised.',

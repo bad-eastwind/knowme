@@ -13,25 +13,63 @@ import { usePageTitle } from '../hooks'
 
 export default function Home() {
   usePageTitle()
-  const recent = projects.slice(0, 4)
+  // the three newest projects, plus the newest one from another track so Home never shows a single employer
+  const lead = projects.slice(0, 3)
+  const other = projects.find((p) => p.track !== lead[0]?.track && !lead.includes(p))
+  const recent = other ? [...lead, other] : projects.slice(0, 4)
   const recentPubs = publications.slice(0, 3)
+  const { founder } = profile
+  // the venture band reuses the role's own headline numbers, never typed twice
+  const venture = roles.find((r) => r.id === 'gentraclabs')
 
   return (
     <>
       {/* ── Hero ── */}
       <section className="page-head">
-        <Display as="h1" top={profile.headlineTop} bottom={profile.headlineBottom} />
+        <Reveal>
+          <Link to={founder.to} className="founder" data-cursor>
+            <i aria-hidden="true" />
+            {founder.role}, {founder.org}
+            <ArrowRight size={14} aria-hidden="true" />
+          </Link>
+        </Reveal>
+        <Display as="h1" size="hero" top={profile.headlineTop} bottom={profile.headlineBottom} />
         <Reveal delay={0.15}>
           <p className="lead">{profile.intro}</p>
         </Reveal>
         <Reveal delay={0.25} className="stats">
           <Stat value={stats.publications} label={'Peer-reviewed\npublications'} />
           <Stat value={stats.years} plus label={'Years in\nAI research'} />
-          <Stat value={stats.patents} label={'Patents\npending'} />
+          <Stat value={stats.patents} label={'Patents under\nevaluation'} />
         </Reveal>
       </section>
 
-      <Reveal className="tiles" delay={0.3}>
+      {venture ? (
+        <Reveal delay={0.3}>
+          <Link to={founder.to} className="venture" data-cursor>
+            <div className="venture__text">
+              <p className="venture__eyebrow">
+                Co-founded · {founder.since}
+              </p>
+              <h2 className="venture__title">{founder.org}</h2>
+              <p className="venture__pitch">{founder.pitch}</p>
+              <span className="venture__go">
+                See what we're building <ArrowRight size={15} aria-hidden="true" />
+              </span>
+            </div>
+            <dl className="venture__stats">
+              {venture.metrics?.slice(0, 3).map((m) => (
+                <div key={m.label}>
+                  <dt>{m.label}</dt>
+                  <dd>{m.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </Link>
+        </Reveal>
+      ) : null}
+
+      <Reveal className="tiles" delay={0.35}>
         {focusAreas.map((f) => (
           <Link key={f.id} to={f.to} className={`tile tile--${f.tone}`}>
             <TileArt tone={f.tone} />

@@ -73,6 +73,9 @@ export function ProfileCard({ compact = false }: { compact?: boolean }) {
       </motion.div>
 
       <h2 className="pcard__name">{profile.name}</h2>
+      <p className="pcard__role">
+        {profile.founder.role}, {profile.founder.org}
+      </p>
       <div className="pcard__badge" aria-hidden="true">
         <svg className="pcard__arcs pcard__arcs--badge" viewBox="0 0 230 40" aria-hidden="true">
           <path d={TETHER} />

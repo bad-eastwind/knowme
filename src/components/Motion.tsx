@@ -14,7 +14,7 @@ export function Display({
   top: ReactNode
   bottom?: ReactNode
   as?: 'h1' | 'h2' | 'h3'
-  size?: 'md' | 'sm'
+  size?: 'hero' | 'md' | 'sm'
 }) {
   const reduce = useReducedMotion()
   const Tag = motion[as]

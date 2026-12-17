@@ -1,6 +1,6 @@
 import { ArrowUpRight } from 'lucide-react'
 import { Display, Reveal } from '../components/Motion'
-import { publications, patents, honours, type PubKind } from '../data/research'
+import { publications, manuscripts, patents, honours, type PubKind } from '../data/research'
 import { profile } from '../data/profile'
 import { stats } from '../data/stats'
 import { usePageTitle } from '../hooks'
@@ -57,9 +57,32 @@ export default function Research() {
         )
       })}
 
+      {manuscripts.length > 0 && (
+        <section className="pubs-group">
+          <div className="pubs-group__label">
+            <h2 className="eyebrow">In preparation</h2>
+            <span>{manuscripts.length}</span>
+          </div>
+          {manuscripts.map((m) => (
+            <Reveal as="article" className="pub" key={m.id}>
+              <div className="pub__year">{m.year}</div>
+              <div>
+                <h3 className="pub__title">{m.title}</h3>
+                <p className="pub__venue">{m.status}</p>
+                <p className="pub__sum">{m.summary}</p>
+                <div className="chips">
+                  <span className="chip chip--orange">{m.area}</span>
+                  <span className="chip chip--lime">{m.highlight}</span>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </section>
+      )}
+
       <section className="section">
         <div className="section__head">
-          <Display top="Patents" bottom="Pending" size="sm" />
+          <Display top="Patents" bottom="In evaluation" size="sm" />
         </div>
         <div className="patents">
           {patents.map((p, i) => (

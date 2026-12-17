@@ -19,13 +19,13 @@ export type Publication = {
  */
 export const publications: Publication[] = [
   {
-    id: 'capcam-bspc',
+    id: 'capcam-asoc',
     kind: 'journal',
     title: 'CAPCAM: Weakly Supervised Multi-Disease Detection & Localization from Thoracic X-Rays',
     area: 'Medical AI',
     summary:
       'A Confidence-Aware Probabilistic Class Activation Map architecture for multi-disease localisation in chest X-rays without annotated labels, across 13 thoracic diseases on NIH and Stanford CheXpert.',
-    venue: 'Biomedical Signal Processing & Control',
+    venue: 'Applied Soft Computing, Vol. 166',
     publisher: 'Elsevier',
     year: 2024,
     meta: 'Journal',
@@ -108,6 +108,26 @@ export const publications: Publication[] = [
     year: 2020,
     meta: '37 US states',
     highlight: 'SIRD modelling',
+  },
+]
+
+/**
+ * Work in progress, shown on the Research page but never counted in `stats`:
+ * only peer-reviewed papers in `publications` count. Keep `status` literal
+ * ("Manuscript in preparation" until it is actually submitted).
+ */
+export type Manuscript = { id: string; title: string; area: string; summary: string; status: string; year: number; highlight: string }
+
+export const manuscripts: Manuscript[] = [
+  {
+    id: 'aiaudit',
+    title: 'AIAudit: A Faithfulness-Aware, Stable Audit Chain for Distribution-Free Trust in AI Models',
+    area: 'Trustworthy AI',
+    summary:
+      'A model-agnostic statistical audit that joins faithfulness-aware conformal prediction, attribution-space conformal sets, a hierarchical uncertainty DAG, a Lipschitz stability closure and an information-theoretic trust estimator into one per-prediction trust report with finite-sample, distribution-free guarantees. Validated on ChestX-ray14, ISIC 2019, transvaginal ultrasound and ImageNet-1K.',
+    status: 'Manuscript in preparation · Independent research',
+    year: 2026,
+    highlight: '16.6% smaller prediction sets',
   },
 ]
 
