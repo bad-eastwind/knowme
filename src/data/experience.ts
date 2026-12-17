@@ -42,7 +42,7 @@ export const roles: Role[] = [
       },
       {
         title: 'Factory QC & lot release',
-        body: 'NormaTrace takes each printed lot from the vendor to a QA-released, ECDSA-signed truth bundle: a FastAPI and PostgreSQL service with forced row-level security and a hash-chained audit log, a React web desk, a native Android QC phone with biometric-bound sessions, and Terraform-built AWS behind CloudFront and WAF.',
+        body: 'NormaTrace takes each printed lot from the vendor to a QA-released, ECDSA-signed truth bundle: a FastAPI and PostgreSQL service with forced row-level security and a hash-chained audit log, a React web desk, native QC apps for Android and iOS, and Terraform-built AWS behind CloudFront and WAF.',
       },
       {
         title: 'Per-phone camera profiling',
@@ -50,7 +50,7 @@ export const roles: Role[] = [
       },
       {
         title: 'Clinical models',
-        body: 'Neonatal jaundice from a whole-body photograph, with the different optics of melanin and bilirubin written into the training objective; and haemoglobin from conjunctival pallor, thresholded against WHO cutoffs, with cross-site AUC 0.90 training in India and testing in Italy.',
+        body: 'Neonatal jaundice from a whole-body photograph, with the different optics of melanin and bilirubin written into the training objective; and haemoglobin from conjunctival pallor, thresholded against WHO cutoffs, with cross-site AUC 0.90 training in India and testing in Italy, shipped in the HbPRISM Ocular app on AWS.',
       },
     ],
     major: true,

@@ -26,36 +26,29 @@ export default function Home() {
     <>
       {/* ── Hero ── */}
       <section className="page-head">
-        <Reveal>
-          <Link to={founder.to} className="founder" data-cursor>
-            <i aria-hidden="true" />
-            {founder.role}, {founder.org}
-            <ArrowRight size={14} aria-hidden="true" />
-          </Link>
-        </Reveal>
-        <Display as="h1" size="hero" top={profile.headlineTop} bottom={profile.headlineBottom} />
+        <Display as="h1" top={profile.headlineTop} rotate={profile.headlineRoles} label={profile.title} />
         <Reveal delay={0.15}>
           <p className="lead">{profile.intro}</p>
         </Reveal>
         <Reveal delay={0.25} className="stats">
           <Stat value={stats.publications} label={'Peer-reviewed\npublications'} />
-          <Stat value={stats.years} plus label={'Years in\nAI research'} />
+          <Stat value={stats.years} plus label={'Years in AI research\n& development'} />
           <Stat value={stats.patents} label={'Patents under\nevaluation'} />
         </Reveal>
       </section>
 
       {venture ? (
         <Reveal delay={0.3}>
-          <Link to={founder.to} className="venture" data-cursor>
+          <div className="venture">
             <div className="venture__text">
               <p className="venture__eyebrow">
                 Co-founded · {founder.since}
               </p>
               <h2 className="venture__title">{founder.org}</h2>
               <p className="venture__pitch">{founder.pitch}</p>
-              <span className="venture__go">
+              <Link to={founder.to} className="venture__go" data-cursor>
                 See what we're building <ArrowRight size={15} aria-hidden="true" />
-              </span>
+              </Link>
             </div>
             <dl className="venture__stats">
               {venture.metrics?.slice(0, 3).map((m) => (
@@ -65,7 +58,7 @@ export default function Home() {
                 </div>
               ))}
             </dl>
-          </Link>
+          </div>
         </Reveal>
       ) : null}
 

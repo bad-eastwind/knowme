@@ -1,9 +1,75 @@
-import { useState } from 'react'
-import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
-import { Mail, Download, Sparkles, MapPin } from 'lucide-react'
+import { useEffect, useId, useRef, useState } from 'react'
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
+import { Mail, Download, Sparkles, MapPin, ChevronUp } from 'lucide-react'
 import { profile } from '../data/profile'
 import { GithubIcon, LinkedinIcon, ScholarIcon } from './Icons'
 import { useMediaQuery, useTilt } from '../hooks'
+
+/** Download CV opens a small menu of versions, one per hiring track; it rises above the button so the sticky card never clips it. */
+function CvMenu() {
+  const [open, setOpen] = useState(false)
+  const reduce = useReducedMotion()
+  const wrap = useRef<HTMLDivElement>(null)
+  const id = useId()
+  useEffect(() => {
+    if (!open) return
+    const onDown = (e: PointerEvent) => {
+      if (!wrap.current?.contains(e.target as Node)) setOpen(false)
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false)
+    }
+    document.addEventListener('pointerdown', onDown)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('pointerdown', onDown)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [open])
+  return (
+    <div className="cvmenu" ref={wrap}>
+      <AnimatePresence>
+        {open ? (
+          <motion.div
+            id={id}
+            className="cvmenu__panel"
+            initial={reduce ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0, transition: { duration: 0.35, ease: [0.16, 1, 0.3, 1] } }}
+            exit={reduce ? undefined : { opacity: 0, y: 6, transition: { duration: 0.15 } }}
+          >
+            <p className="cvmenu__head">Pick the version closest to your role</p>
+            <ul>
+              {profile.cvs.map((c) => (
+                <li key={c.id}>
+                  <a href={c.file} download className="cvmenu__item" onClick={() => setOpen(false)} data-cursor>
+                    <span className="cvmenu__text">
+                      <span className="cvmenu__label">{c.label}</span>
+                      <span className="cvmenu__blurb">{c.blurb}</span>
+                    </span>
+                    <span className="cvmenu__meta">
+                      {c.pages} {c.pages === 1 ? 'page' : 'pages'}
+                      <Download size={15} aria-hidden="true" />
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
+      <button
+        type="button"
+        className="btn btn--primary pcard__cv"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => setOpen((o) => !o)}
+      >
+        <Download size={16} /> Download CV
+        <ChevronUp size={16} className="cvmenu__chev" aria-hidden="true" />
+      </button>
+    </div>
+  )
+}
 
 const ORBIT = 'M268 0 C 262 70, 205 118, 128 140 S 24 164, 0 172'
 const TETHER = 'M205 2 C 150 2, 80 4, 0 28'
@@ -108,9 +174,7 @@ export function ProfileCard({ compact = false }: { compact?: boolean }) {
         </a>
       </nav>
 
-      <a className="btn btn--primary pcard__cv" href={profile.cv} target="_blank" rel="noreferrer">
-        <Download size={16} /> Download CV
-      </a>
+      <CvMenu />
     </aside>
   )
 }

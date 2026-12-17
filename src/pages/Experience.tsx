@@ -7,7 +7,10 @@ const tone: Record<string, string> = { gentraclabs: 'mono-tile--orange', tcs: 'm
 
 export default function Experience() {
   usePageTitle('Experience')
-  const major = roles.filter((r) => r.major)
+  // TCS leads on this page so GentracLabs doesn't take the spotlight (owner, 2026-12-17); elsewhere data order holds
+  const order = ['tcs', 'gentraclabs']
+  const rank = (id: string) => (order.indexOf(id) === -1 ? order.length : order.indexOf(id))
+  const major = roles.filter((r) => r.major).sort((a, b) => rank(a.id) - rank(b.id))
   const earlier = roles.filter((r) => !r.major)
 
   return (
@@ -16,8 +19,8 @@ export default function Experience() {
         <Display as="h1" top={`${stats.years}+ Years of`} bottom="Experience" />
         <Reveal delay={0.15}>
           <p className="lead">
-            Two posts held in parallel: co-founder of GentracLabs, building its clinical colour-measurement platform end to end,
-            and applied AI at TCS Innovation Labs.
+            Applied AI at TCS Innovation Labs, and co-founder of GentracLabs, building its clinical colour-measurement
+            platform end to end.
           </p>
         </Reveal>
       </section>
@@ -36,7 +39,6 @@ export default function Experience() {
                   {r.start} – {r.end ?? 'Present'}
                   {r.location ? ` · ${r.location}` : ''}
                 </span>
-                {r.end === null ? <span className="live">Concurrent</span> : null}
               </div>
             </header>
             {r.summary ? <p className="role__summary">{r.summary}</p> : null}

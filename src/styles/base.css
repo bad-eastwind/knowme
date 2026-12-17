@@ -148,10 +148,6 @@ html.has-cursor select {
   font-size: clamp(46px, 13.6cqi, 116px);
   margin: 0;
 }
-.display--hero {
-  /* Home h1: sized so its longest line ("AI Research &") stays on one line */
-  font-size: clamp(38px, 13cqi, 112px);
-}
 .display--md {
   font-size: clamp(38px, 10cqi, 84px);
 }
@@ -165,6 +161,9 @@ html.has-cursor select {
 }
 .display .line > span {
   display: block;
+}
+.rotator__word {
+  display: inline-block;
 }
 .display .ghost {
   /* second tone of the two-tone headings: warm silver, lit from above */
@@ -285,9 +284,6 @@ html.has-cursor select {
 @media (max-width: 700px) {
   .display {
     font-size: 15cqi;
-  }
-  .display--hero {
-    font-size: 13cqi;
   }
   .display--md {
     font-size: 12.5cqi;

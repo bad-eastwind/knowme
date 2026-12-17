@@ -7,6 +7,7 @@ import Home from './pages/Home'
 const Projects = lazy(() => import('./pages/Projects'))
 const ProjectDetail = lazy(() => import('./pages/ProjectDetail'))
 const Experience = lazy(() => import('./pages/Experience'))
+const GentracLabs = lazy(() => import('./pages/GentracLabs'))
 const Research = lazy(() => import('./pages/Research'))
 const Stack = lazy(() => import('./pages/Stack'))
 const Photography = lazy(() => import('./pages/Photography'))
@@ -23,6 +24,7 @@ const router = createBrowserRouter([
       { path: '/projects', element: s(<Projects />) },
       { path: '/projects/:slug', element: s(<ProjectDetail />) },
       { path: '/experience', element: s(<Experience />) },
+      { path: '/gentraclabs', element: s(<GentracLabs />) },
       { path: '/research', element: s(<Research />) },
       { path: '/stack', element: s(<Stack />) },
       { path: '/photography', element: s(<Photography />) },

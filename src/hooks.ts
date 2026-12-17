@@ -4,7 +4,7 @@ import { profile } from './data/profile'
 
 export function usePageTitle(title?: string) {
   useEffect(() => {
-    document.title = title ? `${title} · ${profile.name}` : `${profile.name} · AI Research & Product Lead`
+    document.title = title ? `${title} · ${profile.name}` : `${profile.name} · ${profile.title}`
   }, [title])
 }
 

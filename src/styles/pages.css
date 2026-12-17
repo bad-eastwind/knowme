@@ -664,3 +664,157 @@ a.channel:hover {
     font-size: 17px;
   }
 }
+
+/* ───────────────────────── GentracLabs story page ───────────────────────── */
+.pullquote blockquote {
+  margin: 8px 0 0;
+  padding-left: 22px;
+  border-left: 2px solid var(--orange);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(22px, 4.2cqi, 32px);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  max-width: 28ch;
+}
+.team {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.member {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.member__photo {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+  isolation: isolate;
+}
+.member__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease-out);
+}
+.member:hover .member__photo img {
+  transform: scale(1.05);
+}
+.member__photo::after {
+  /* the phone cover's ember fade, so names sit on the photo */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 50% at 50% 100%, rgba(242, 107, 58, 0.22), transparent 70%),
+    linear-gradient(180deg, transparent 45%, rgba(12, 10, 9, 0.88) 88%, var(--bg) 100%);
+}
+.member__role {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--orange-soft);
+  line-height: 1.35;
+}
+.member__name {
+  margin-top: 16px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.member__title {
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--orange-soft);
+}
+.member__bio {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-dim);
+}
+.member__creds {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--text);
+}
+.member__creds li {
+  position: relative;
+  padding-left: 14px; /* hanging indent: wrapped lines align with the text, not the dot */
+}
+.member__creds li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+.member__in {
+  margin-top: 16px;
+  align-self: flex-start;
+}
+.team-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+}
+@container (max-width: 640px) {
+  .team {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .member {
+    display: grid;
+    grid-template-columns: 132px minmax(0, 1fr);
+    column-gap: 18px;
+    align-items: start;
+  }
+  .member__photo {
+    grid-row: span 6;
+  }
+  .member__role {
+    left: 10px;
+    bottom: 9px;
+    font-size: 10px;
+  }
+  .member__name {
+    margin-top: 0;
+  }
+  .member__bio {
+    margin-top: 10px;
+  }
+  .member__in {
+    margin-top: 10px;
+  }
+}
+@container (max-width: 440px) {
+  .member {
+    grid-template-columns: 92px minmax(0, 1fr);
+    column-gap: 16px;
+  }
+  .member__role {
+    display: none;
+  }
+}

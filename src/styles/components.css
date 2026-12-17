@@ -317,38 +317,7 @@
   color: #cfc5bc;
 }
 
-/* ───────────────────────── Founder badge + venture band (Home) ───────────────────────── */
-.founder {
-  align-self: flex-start;
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  padding: 7px 15px;
-  border-radius: 100px;
-  border: 1px solid rgba(242, 107, 58, 0.45);
-  background: rgba(242, 107, 58, 0.1);
-  color: var(--orange-soft);
-  font-size: 13px;
-  font-weight: 500;
-  transition: background 0.2s, border-color 0.2s;
-}
-.founder i {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--orange);
-  box-shadow: 0 0 0 4px rgba(242, 107, 58, 0.18);
-}
-.founder svg {
-  transition: transform 0.25s var(--ease-out);
-}
-.founder:hover {
-  background: rgba(242, 107, 58, 0.18);
-  border-color: var(--orange);
-}
-.founder:hover svg {
-  transform: translateX(3px);
-}
+/* ───────────────────────── Venture band (Home) ───────────────────────── */
 .venture {
   display: grid;
   gap: 22px;
@@ -358,10 +327,6 @@
   border: 1px solid rgba(242, 107, 58, 0.32);
   background: var(--bg-raise);
   transition: border-color 0.25s, transform 0.4s var(--ease-out);
-}
-.venture:hover {
-  border-color: var(--orange);
-  transform: translateY(-3px);
 }
 .venture__eyebrow {
   font-size: 12px;
@@ -404,7 +369,7 @@
 .venture__go svg {
   transition: transform 0.25s var(--ease-out);
 }
-.venture:hover .venture__go svg {
+.venture__go:hover svg {
   transform: translateX(3px);
 }
 .venture__stats {
@@ -991,4 +956,91 @@
   .lightbox {
     padding: 16px;
   }
+}
+
+/* ───────────────────────── Download CV menu (profile card) ───────────────────────── */
+.cvmenu {
+  position: relative;
+  z-index: 5;
+}
+.cvmenu .pcard__cv {
+  position: relative;
+}
+.cvmenu__chev {
+  position: absolute;
+  right: 18px;
+  transition: transform 0.3s var(--ease-out);
+  transform: rotate(180deg);
+}
+.cvmenu .btn[aria-expanded='true'] .cvmenu__chev {
+  transform: rotate(0deg);
+}
+.cvmenu__panel {
+  position: absolute;
+  left: 0;
+  /* wider than a narrow card, never wider than the screen */
+  width: max(100%, min(360px, calc(100vw - 40px)));
+  bottom: calc(100% + 10px);
+  padding: 8px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  text-align: left;
+}
+.cvmenu__panel ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.cvmenu__head {
+  padding: 8px 10px 10px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.cvmenu__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  transition: background 0.2s;
+}
+.cvmenu__item:hover,
+.cvmenu__item:focus-visible {
+  background: var(--surface-2);
+}
+.cvmenu__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.cvmenu__label {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+.cvmenu__blurb {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--text-dim);
+}
+.cvmenu__meta {
+  margin-left: auto;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-faint);
+  white-space: nowrap;
+}
+.cvmenu__item:hover .cvmenu__meta {
+  color: var(--orange-soft);
 }

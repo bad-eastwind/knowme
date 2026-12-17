@@ -53,7 +53,7 @@ export const projects: Project[] = [
     title: 'NormaTrace',
     kicker: 'Factory QC and lot release',
     track: 'gentraclabs',
-    badge: 'Web · Android · AWS',
+    badge: 'Web · Android · iOS · AWS',
     summary: 'Takes every printed lot of NormaCards from the vendor to a signed, QA-released colour truth that field apps can verify.',
     body: [
       'The quality and release system for NormaCard. A printed lot comes back from the vendor, is sampled and checked card by card, has its colour truth measured independently, and is released by QA with an e-signature. The result is published as a signed truth bundle with a status list and retired serials, so any field app can check a card offline.',
@@ -69,7 +69,7 @@ export const projects: Project[] = [
           },
           {
             label: 'Trace Bench',
-            text: 'The native Android QC phone: Kotlin and Jetpack Compose, with native camera capture and QR scanning. Photos queue on the device and retry until the server has every one.',
+            text: 'The native QC phone app for Android (Kotlin and Jetpack Compose) and iOS, with native camera capture and QR scanning. Photos queue on the device and retry until the server has every one.',
           },
           {
             label: 'Trace Truth',
@@ -92,7 +92,7 @@ export const projects: Project[] = [
       },
     ],
     result: '7,000+ automated tests across server, web and Android, including an end-to-end run from an empty database to a released lot.',
-    stack: ['FastAPI', 'PostgreSQL 16 · RLS', 'React 19 · TypeScript', 'Kotlin · Compose', 'Camera2', 'AWS KMS', 'ECDSA P-256', 'Terraform', 'CloudFront + WAF', 'Playwright'],
+    stack: ['FastAPI', 'PostgreSQL 16 · RLS', 'React 19 · TypeScript', 'Kotlin · Compose', 'iOS', 'AWS KMS', 'ECDSA P-256', 'Terraform', 'CloudFront + WAF', 'Playwright'],
     cover: 'trace',
     year: '2026',
   },
@@ -101,7 +101,7 @@ export const projects: Project[] = [
     title: 'NormaEngine',
     kicker: 'Per-phone camera profiling',
     track: 'gentraclabs',
-    badge: 'Web · Android · iOS',
+    badge: 'Web · Android · iOS · AWS',
     summary: "Profiles each phone's camera and serves its colour profile, signed, to the apps that capture clinical photos.",
     body: [
       "A profiling service for the phones that take clinical photographs. Each phone is calibrated against a measured reference, and the server builds that device's own colour profile with NormaCore, so every capture app starts from the same ground truth.",
@@ -204,10 +204,11 @@ export const projects: Project[] = [
     title: 'Ocular Anemia Detection',
     kicker: 'Haemoglobin from the eye',
     track: 'gentraclabs',
+    badge: 'HbPRISM Ocular · AWS',
     summary: 'Estimates haemoglobin from conjunctival pallor and flags anemia against WHO cutoffs.',
     body: [
       "Estimates haemoglobin from the pallor of the eye's conjunctiva, then flags anemia against WHO cutoffs stratified by sex and age. Regressing Hgb and thresholding afterwards, rather than classifying directly, is what keeps it stable across cohorts with 72% and 19% anemia prevalence.",
-      'SimCLR self-supervised pretraining on unlabelled crops (pallor-preserving augmentations only) hardens the encoder against capture conditions.',
+      'SimCLR self-supervised pretraining on unlabelled crops (pallor-preserving augmentations only) hardens the encoder against capture conditions. The model ships in the HbPRISM Ocular app, deployed on AWS.',
     ],
     result: 'Cross-site AUC 0.90, training in India and testing in Italy.',
     stack: ['PyTorch', 'SegFormer', 'SimCLR SSL', 'Gradient Boosting'],

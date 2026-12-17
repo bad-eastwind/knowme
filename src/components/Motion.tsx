@@ -1,25 +1,66 @@
-import type { ReactNode } from 'react'
-import { motion, useReducedMotion } from 'motion/react'
+import { useEffect, useState, type ReactNode } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useMediaQuery } from '../hooks'
 
 const ease = [0.16, 1, 0.3, 1] as const
 
-/** Big two-tone uppercase heading. Each line rises out of a mask. */
+/**
+ * Cycles words inside a Display line's mask: the old word rises out, the next rises in. Holds the first
+ * word under reduced motion. Each word carries `.ghost` itself, since a transformed child would not be
+ * painted by its parent's clipped-text gradient.
+ */
+function Rotator({ words, start = 1800, every = 2600 }: { words: readonly string[]; start?: number; every?: number }) {
+  const reduce = useReducedMotion()
+  const [i, setI] = useState(0)
+  useEffect(() => {
+    if (reduce || words.length < 2) return
+    let id: number | undefined
+    const t = window.setTimeout(() => {
+      setI((n) => (n + 1) % words.length)
+      id = window.setInterval(() => setI((n) => (n + 1) % words.length), every)
+    }, start)
+    return () => {
+      window.clearTimeout(t)
+      window.clearInterval(id)
+    }
+  }, [reduce, words.length, start, every])
+  return (
+    <AnimatePresence mode="wait" initial={false}>
+      <motion.span
+        key={words[i]}
+        className="ghost rotator__word"
+        initial={{ y: '105%' }}
+        animate={{ y: '0%', transition: { duration: 0.6, ease } }}
+        exit={{ y: '-105%', transition: { duration: 0.32, ease: [0.7, 0, 0.84, 0] } }}
+      >
+        {words[i]}
+      </motion.span>
+    </AnimatePresence>
+  )
+}
+
+/** Big two-tone uppercase heading. Each line rises out of a mask. `rotate` turns the second line into a word cycle. */
 export function Display({
   top,
   bottom,
+  rotate,
+  label,
   as = 'h2',
   size,
 }: {
   top: ReactNode
   bottom?: ReactNode
+  /** words for the second line, cycled in place; replaces `bottom` */
+  rotate?: readonly string[]
+  /** full text for screen readers and search when the visible heading animates */
+  label?: string
   as?: 'h1' | 'h2' | 'h3'
-  size?: 'hero' | 'md' | 'sm'
+  size?: 'md' | 'sm'
 }) {
   const reduce = useReducedMotion()
   const Tag = motion[as]
   const line = (content: ReactNode, i: number, ghost = false) => (
-    <span className="line" key={i}>
+    <span className="line" key={i} aria-hidden={label ? true : undefined}>
       <motion.span
         className={ghost ? 'ghost' : undefined}
         variants={{
@@ -40,8 +81,9 @@ export function Display({
       whileInView="shown"
       viewport={{ once: true, margin: '0px 0px -8% 0px' }}
     >
+      {label ? <span className="sr-only">{label}</span> : null}
       {line(top, 0)}
-      {bottom ? line(bottom, 1, true) : null}
+      {rotate?.length ? line(<Rotator words={rotate} />, 1) : bottom ? line(bottom, 1, true) : null}
     </Tag>
   )
 }
