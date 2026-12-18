@@ -4,16 +4,29 @@ import { useMediaQuery } from '../hooks'
 
 const ease = [0.16, 1, 0.3, 1] as const
 
+/** How a rotating word leaves and arrives: a rise through the mask, or a cross-fade under reduced motion. */
+const rise = {
+  initial: { y: '105%' },
+  animate: { y: '0%', transition: { duration: 0.6, ease } },
+  exit: { y: '-105%', transition: { duration: 0.32, ease: [0.7, 0, 0.84, 0] } },
+} as const
+const fade = {
+  initial: { opacity: 0 },
+  animate: { opacity: 1, transition: { duration: 0.5 } },
+  exit: { opacity: 0, transition: { duration: 0.3 } },
+} as const
+
 /**
- * Cycles words inside a Display line's mask: the old word rises out, the next rises in. Holds the first
- * word under reduced motion. Each word carries `.ghost` itself, since a transformed child would not be
- * painted by its parent's clipped-text gradient.
+ * Cycles words inside a Display line's mask: the old word rises out, the next rises in. Under reduced
+ * motion the words still change (they are content: every visitor should see each role) but cross-fade
+ * in place, as iOS itself does with Reduce Motion on. Each word carries `.ghost` itself, since a
+ * transformed child would not be painted by its parent's clipped-text gradient.
  */
 function Rotator({ words, start = 1800, every = 2600 }: { words: readonly string[]; start?: number; every?: number }) {
   const reduce = useReducedMotion()
   const [i, setI] = useState(0)
   useEffect(() => {
-    if (reduce || words.length < 2) return
+    if (words.length < 2) return
     let id: number | undefined
     const t = window.setTimeout(() => {
       setI((n) => (n + 1) % words.length)
@@ -23,16 +36,11 @@ function Rotator({ words, start = 1800, every = 2600 }: { words: readonly string
       window.clearTimeout(t)
       window.clearInterval(id)
     }
-  }, [reduce, words.length, start, every])
+  }, [words.length, start, every])
+  const anim = reduce ? fade : rise
   return (
     <AnimatePresence mode="wait" initial={false}>
-      <motion.span
-        key={words[i]}
-        className="ghost rotator__word"
-        initial={{ y: '105%' }}
-        animate={{ y: '0%', transition: { duration: 0.6, ease } }}
-        exit={{ y: '-105%', transition: { duration: 0.32, ease: [0.7, 0, 0.84, 0] } }}
-      >
+      <motion.span key={words[i]} className="ghost rotator__word" initial={anim.initial} animate={anim.animate} exit={anim.exit}>
         {words[i]}
       </motion.span>
     </AnimatePresence>
